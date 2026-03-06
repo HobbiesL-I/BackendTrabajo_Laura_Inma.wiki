@@ -1,1 +1,54 @@
-Welcome to the BackendTrabajo_Laura_Inma wiki!
+# 🕵🏻 Wiki - PasatiemposL-I
+
+Guía completa para **descargar, instalar y ejecutar** la **API PasatiemposL-I** en tu máquina local.
+
+## 🚀 Requisitos previos
+
+- **Node.js** v18 o superior ([📥 Descargar](https://nodejs.org/))
+- **Git** instalado ([📥 Descargar](https://git-scm.com/))
+- **Navegador web** moderno
+- **Terminal** CMD/PowerShell
+- **Postman** ([📥 Descargar](https://www.postman.com/downloads/))
+- **Docker Desktop** ([📥 Descargar] (https://www.docker.com/get-started/))
+- Si se quiere puedes instalar **DBeaver** para comprobar que la base de datos funciona correctamente ([📥 Descargar](https://dbeaver.io/))
+
+## 🔧 Ejecutar Backend API
+### 📥 Paso 1: Clonar el repositorio
+- Abre tu **terminal** favorita y navega a la carpeta donde quieres guardar la API: **cd (ruta de tu ordenador)**
+- En <> Code, selecciona la opción **HTTPS* para clonar usando la URL de la web
+- En la **terminal** usa la instrucción **git clone (URL copiada)**
+- Una vez hecha la copia en tu máquina local escribe **cd (nueva carpeta clonada)**
+
+### 🛠️ Paso 2: Instalar e Iniciar la API
+#### Es necesario hacer un duplicado de los ficheros .env.sample y config.sample.yaml y llamarlos .env y config.local.yaml
+- En .env el **MARIADB_PORT** es 3306 y **MARIADB_DATABASE** es hobbies
+- En config.local.yaml en db **host** es localhost, **port** es 3306 y **database** es hobbies. En service **port** es 8080
+
+Dentro de tu editor de código favorito abre una terminal nueva y ejecuta estos comandos **UNA VEZ**: 
+- docker-compose -f docker-compose.dev.yaml up -d (Crea la base de datos en Docker)
+- npm install
+**💡 Nota**: Si se abre con PowerShell y da error de ejecución escriba **cmd** para abrir una terminal CMD.
+**💡 Nota**: Los paquetes globales se instalan solo una vez por máquina.
+- npm start
+**💡 Nota**: La terminal sacará por pantalla _**Iniciando el backend en el puerto 8080**_.
+
+### 🛠️ Paso 3: Probar la API con POSTMAN
+Para comprobar que la API esta bien conectaday lee la base de datos sigue los siguientes pasos:
+- **Abre Postman** y crea una nueva colección.
+- **Importa los archivos** `movie.postman_collection.json` y `hobbies_boardgames.postman_collection.json` del repositorio: File → Import → Selecciona ambos archivos.
+
+#### **🎯 Requests de la API**
+
+#### **💬 Crud boardgame **
+
+
+| Método | URL | Descripción | Ejemplo Body (JSON) |
+|--------|-----|-------------|-------------------|
+| `GET /hobbies/boardgames` | `http://localhost:8080/hobbies/boardgames` | **Lista TODOS** los juegos de mesa | - |
+| `GET /hobbies/boardgames/:idBoardgame` | `http://localhost:8080/hobbies/boardgames/5` | **Detalle** del juego de mesa con id 5| - |
+| `GET /hobbies/valorationsBoardgame` | `http://localhost:8080/hobbies/valorationsBoardgame` | **Lista TODOS** las valoraciones | - |
+| `GET /hobbies/valorationsBoardgame/:idBoardgame` | `http://localhost:8080/hobbies/valorationsBoardgame/1` | **Detalle** las valoraciones del juego con id 1 | - |
+| `POST /hobbies/boardgames` | `http://localhost:8080/hobbies/boardgames` | **Crear** un nuevo juego de mesa | `{"name": "Timeline", "numberPlayers": "2-6", "onePlayer": 0, "price": 12.99, "playTime": "15 min", "mecanic": "Cartas de Doble Cara", "age": "8+", "difficulty": "Fácil", "description": "Con su fascinante temática de inventos y descubrimientos, este juego de mesa mantendrá a los jugadores interesados y emocionados a medida que compiten por ser el primero en colocar correctamente todas las cartas en la línea de tiempo.", "yearRelease": 2010, "imageBoardgame": "https://img.pccomponentes.com/articles/1072/10729407/2530-asmodee-timeline-inventos-juego-de-mesa-comprar.jpg", "videoBoardgame": "https://www.youtube.com/watch?v=BKwa3NfB2mo", "imageVideo": "https://i0.wp.com/misutmeeple.com/wp-content/uploads/2017/04/timeline_cartas.jpg?resize=1200%2C661&ssl=1", "imageBoardgame2": "https://juegosdemesayrol.com/wp-content/uploads/4C8A0525.jpg"}` |
+| `POST /hobbies/valorationsBoardgame` | `http://localhost:8080/hobbies/valorationsBoardgame` | **Crear** una nueva valoración | `{"idBoardgame": 4,    "namePerson": "Ana", "qualification": 4.2, "review": "Good board game, but could be better."}` |
+| `PUT /hobbies/boardgames/:idBoardgame` | `http://localhost:8080/hobbies/boardgames/5` | **Actualizar** pirata ID 1 | `{"name": "Timeline 1ºEdition", "numberPlayers": "2-6", "onePlayer": 0, "price": 12.99, "playTime": "15 min", "mecanic": "Cartas de Doble Cara", "age": "8+",  "difficulty": "Fácil", "description": "Con su fascinante temática de inventos y descubrimientos, este juego de mesa mantendrá a los jugadores interesados y emocionados a medida que compiten por ser el primero en colocar correctamente todas las cartas en la línea de tiempo.", "yearRelease": 2010, "imageBoardgame": "https://img.pccomponentes.com/articles/1072/10729407/2530-asmodee-timeline-inventos-juego-de-mesa-comprar.jpg", "videoBoardgame": "https://www.youtube.com/watch?v=BKwa3NfB2mo", "imageVideo": "https://img.youtube.com/vi/BKwa3NfB2mo/maxresdefault.jpg", "imageBoardgame2": "https://misutmeeple.com/wp-content/uploads/2017/04/timeline_detalle_jugada.jpg"}`|
+| `DELETE /hobbies/boardgames/:idBoardgame` | `http://localhost:8080/hobbies/boardgames/11` | **Eliminar** juego con id 11 y todas sus valoraciones | - |
