@@ -52,3 +52,30 @@ Para comprobar que la API esta bien conectaday lee la base de datos sigue los si
 | `POST /hobbies/valorationsBoardgame` | `http://localhost:8080/hobbies/valorationsBoardgame` | **Crear** una nueva valoración | `{"idBoardgame": 4,    "namePerson": "Ana", "qualification": 4.2, "review": "Good board game, but could be better."}` |
 | `PUT /hobbies/boardgames/:idBoardgame` | `http://localhost:8080/hobbies/boardgames/5` | **Actualizar** pirata ID 1 | `{"name": "Timeline 1ºEdition", "numberPlayers": "2-6", "onePlayer": 0, "price": 12.99, "playTime": "15 min", "mecanic": "Cartas de Doble Cara", "age": "8+",  "difficulty": "Fácil", "description": "Con su fascinante temática de inventos y descubrimientos, este juego de mesa mantendrá a los jugadores interesados y emocionados a medida que compiten por ser el primero en colocar correctamente todas las cartas en la línea de tiempo.", "yearRelease": 2010, "imageBoardgame": "https://img.pccomponentes.com/articles/1072/10729407/2530-asmodee-timeline-inventos-juego-de-mesa-comprar.jpg", "videoBoardgame": "https://www.youtube.com/watch?v=BKwa3NfB2mo", "imageVideo": "https://img.youtube.com/vi/BKwa3NfB2mo/maxresdefault.jpg", "imageBoardgame2": "https://misutmeeple.com/wp-content/uploads/2017/04/timeline_detalle_jugada.jpg"}`|
 | `DELETE /hobbies/boardgames/:idBoardgame` | `http://localhost:8080/hobbies/boardgames/11` | **Eliminar** juego con id 11 y todas sus valoraciones | - |
+#### **✅ Respuestas esperadas**
+
+| Método | Código | Título | Mensaje |
+|--------|--------|--------|---------|
+| `GET /hobbies/boardgames` | 200 | OK | Listado de todos los juegos de mesa registrados en la base de datos. |
+| `GET /hobbies/boardgames/:idBoardgame` | 200 | OK | Muestra la información del id del juego de mesa. |
+| `POST /hobbies/boardgames` | 201| Created | The boardgame has been added correctly. |
+| `POST /hobbies/valorationsBoardgame` | 201| Created | The valoration has been added correctly. |
+| `PUT /hobbies/boardgames/:idBoardgame` | 204 | No Content | - |
+| `PUT /hobbies/boardgames/:idBoardgame` | 204 | No Content | - |
+
+#### **⚠️ Control de errores**
+
+| Código | Método | Explicación | Mensaje | Nota |
+|--------|--------|-------------|---------| ---- |
+| **404 Not Found** | `GET /hobbies/valorationsBoardgame`  | **No hay calificación o review** | `You must put a qualification and a review.` | - | 
+| **404 Not Found** | `GET /hobbies/valorationsBoardgame`  | **La calificacion es menor de 0 o mayor de 10** | `The qualification must be between 0.0 and 10.0.` | - | 
+| **404 Not Found** | `GET /hobbies/valorationsBoardgame`  | **La review tiene más de 500 caracteres** | `The field review cannot have more than 500 characters.` | - | 
+
+| **404 Not Found** | `GET /hobbies/boardgames`  | **Juego de mesa no existe** | `The boardgame has not been founded` | Este mensaje sale cuando buscas por nombre como parámetro | 
+| **404 Not Found** | `GET /hobbies/boardgames/:idBoardgame`  | **Juego de mesa no existe** | `The boardgame has not been founded.` | - |
+| **404 Not Found** | `GET /hobbies/valorationsBoardgame`  | **Valoración no existe** | `The boardgame has not been founded` | Este mensaje sale cuando buscas por id de juego de mesa como parámetro | 
+| **404 Not Found** | `GET /hobbies/valorationsBoardgame/:idBoardgame`  | **Valoración no existe** | `The boardgame has not been founded.` | - |
+| **404 Not Found** | `PUT /hobbies/boardgames/:idBoardgame`  | **Pirata no existe** | `"The pirate has not been found."` | - |
+| **404 Not Found** | `DELETE /hobbies/boardgames/:idBoardgame`  | **Pirata no existe** | `"The pirate has not been found."` | - |
+| **409 Conflict** | `POST /hobbies/boardgames` | **Nombre duplicado** | `The boardgame is already on the list.` | - |
+| **409 Conflict** | `POST /hobbies/valorationsBoardgame` | **Falta campo de idBoardgame** | `There is no boardgame to valorate` | - |
