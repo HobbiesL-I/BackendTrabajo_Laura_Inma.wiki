@@ -69,9 +69,8 @@ Para comprobar que la API esta bien conectaday lee la base de datos sigue los si
 | Código | Método | Explicación | Mensaje | Nota |
 |--------|--------|-------------|---------| ---- |
 | **404 Not Found** | `GET /hobbies/valorationsBoardgame`  | **No hay calificación o review** | `You must put a qualification and a review.` | - | 
-| **404 Not Found** | `GET /hobbies/valorationsBoardgame`  | **La calificacion es menor de 0 o mayor de 10** | `The qualification must be between 0.0 and 10.0.` | - | 
-| **404 Not Found** | `GET /hobbies/valorationsBoardgame`  | **La review tiene más de 500 caracteres** | `The field review cannot have more than 500 characters.` | - | 
-
+| **404 Not Found** | `GET /hobbies/valorationsBoardgame`  | **La calificacion es menor de 0 o mayor de 10** | `The qualification must be between 0.0 and 10.0.` | - |
+| **404 Not Found** | `GET /hobbies/valorationsBoardgame`  | **La review tiene más de 500 caracteres** | `The field review cannot have more than 500 characters.` | - |
 | **404 Not Found** | `GET /hobbies/boardgames`  | **Juego de mesa no existe** | `The boardgame has not been founded` | Este mensaje sale cuando buscas por nombre como parámetro | 
 | **404 Not Found** | `GET /hobbies/boardgames/:idBoardgame`  | **Juego de mesa no existe** | `The boardgame has not been founded.` | - |
 | **404 Not Found** | `GET /hobbies/valorationsBoardgame`  | **Valoración no existe** | `The boardgame has not been founded` | Este mensaje sale cuando buscas por id de juego de mesa como parámetro | 
