@@ -52,6 +52,7 @@ Para comprobar que la API esta bien conectaday lee la base de datos sigue los si
 | `POST /hobbies/valorationsBoardgame` | `http://localhost:8080/hobbies/valorationsBoardgame` | **Crear** una nueva valoración | `{"idBoardgame": 4,    "namePerson": "Ana", "qualification": 4.2, "review": "Good board game, but could be better."}` |
 | `PUT /hobbies/boardgames/:idBoardgame` | `http://localhost:8080/hobbies/boardgames/5` | **Actualizar** pirata ID 1 | `{"name": "Timeline 1ºEdition", "numberPlayers": "2-6", "onePlayer": 0, "price": 12.99, "playTime": "15 min", "mecanic": "Cartas de Doble Cara", "age": "8+",  "difficulty": "Fácil", "description": "Con su fascinante temática de inventos y descubrimientos, este juego de mesa mantendrá a los jugadores interesados y emocionados a medida que compiten por ser el primero en colocar correctamente todas las cartas en la línea de tiempo.", "yearRelease": 2010, "imageBoardgame": "https://img.pccomponentes.com/articles/1072/10729407/2530-asmodee-timeline-inventos-juego-de-mesa-comprar.jpg", "videoBoardgame": "https://www.youtube.com/watch?v=BKwa3NfB2mo", "imageVideo": "https://img.youtube.com/vi/BKwa3NfB2mo/maxresdefault.jpg", "imageBoardgame2": "https://misutmeeple.com/wp-content/uploads/2017/04/timeline_detalle_jugada.jpg"}`|
 | `DELETE /hobbies/boardgames/:idBoardgame` | `http://localhost:8080/hobbies/boardgames/11` | **Eliminar** juego con id 11 y todas sus valoraciones | - |
+
 #### **✅ Respuestas esperadas**
 
 | Método | Código | Título | Mensaje |
