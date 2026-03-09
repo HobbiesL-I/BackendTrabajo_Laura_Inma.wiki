@@ -22,15 +22,46 @@ Guía completa para **descargar, instalar y ejecutar** la **API PasatiemposL-I**
 ### 🛠️ Paso 2: Instalar e Iniciar la API
 #### Es necesario hacer un duplicado de los ficheros .env.sample y config.sample.yaml y llamarlos .env y config.local.yaml
 - En .env el **MARIADB_PORT** es 3306 y **MARIADB_DATABASE** es hobbies
-- En config.local.yaml en db **host** es localhost, **port** es 3306 y **database** es hobbies. En service **port** es 8080
+```bash
+MARIADB_USER=<MARIADB_USER>
+MARIADB_PASSWORD=<MARIADB_PASSWORD>
+MARIADB_DATABASE=hobbies
+MARIADB_PORT=3306
+MARIADB_ROOT_PASSWORD=<MARIADB_ROOT_PASSWORD>
+```
 
-Dentro de tu editor de código favorito abre una terminal nueva y ejecuta estos comandos **UNA VEZ**: 
-- docker-compose -f docker-compose.dev.yaml up -d (Crea la base de datos en Docker)
-- npm install
-**💡 Nota**: Si se abre con PowerShell y da error de ejecución escriba **cmd** para abrir una terminal CMD.
-**💡 Nota**: Los paquetes globales se instalan solo una vez por máquina.
-- npm start
-**💡 Nota**: La terminal sacará por pantalla _**Iniciando el backend en el puerto 8080**_.
+- En config.local.yaml en db **host** es localhost, **port** es 3306 y **database** es hobbies. En service **port** es 8080
+```bash
+db:
+  host: localhost
+  port: <port name>
+  user: <user>
+  password: <password>
+  database: hobbies
+
+service:
+  port: 3306
+
+service:
+  port: 8080
+```
+El resto de valores colocas los que tu deseas **siempre y cuando coincidan en ambos ficheros.** Dentro de tu editor de código favorito abre una terminal nueva y ejecuta estos comandos **UNA VEZ**:
+
+💡 Nota: Si se abre con PowerShell y da error de ejecución, escribe `cmd` para abrir una terminal CMD.
+
+```bash
+docker-compose -f docker-compose.dev.yaml up -d
+```
+
+```bash
+npm install
+```
+💡 Nota: Los paquetes globales se instalan solo una vez por máquina.
+
+```bash
+npm start   
+```
+💡 Nota: La terminal mostrará "Iniciando el backend en el puerto 8080".
 
 ### 🛠️ Paso 3: Probar la API con POSTMAN
 Para comprobar que la API esta bien conectaday lee la base de datos sigue los siguientes pasos:
